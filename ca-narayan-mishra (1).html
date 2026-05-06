@@ -6,7 +6,7 @@
 <title>CA Narayan Mishra | Chartered Accountant · Chennai</title>
 <meta name="description" content="CA Narayan Mishra — Designated Partner, G R Kumar & Co LLP (Category I CA Firm). Statutory Audit, Internal Audit, GST, Tax Planning, Financial Advisory. Chennai.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ── TOKENS ── */
 :root {
@@ -21,7 +21,7 @@
   --smoke:   #7a8fa8;
   --border:  rgba(200,149,42,0.18);
   --bdr2:    rgba(11,24,41,0.1);
-  --name-color: #c8952a; /* single colour for CA Narayan Mishra */
+  --name-color: #ffffff; /* CA Narayan Mishra — clean white, gold italic on Narayan */
 }
 
 /* ── RESET ── */
@@ -51,7 +51,7 @@ nav {
   border-bottom:1px solid rgba(200,149,42,0.12);
 }
 .n-logo {
-  font-family:'Bodoni Moda',serif;
+  font-family:'Cormorant Garamond',serif;
   font-size:1.05rem; font-weight:600; letter-spacing:.04em;
   color:var(--name-color);
   text-decoration:none;
@@ -90,7 +90,7 @@ nav {
 
 /* LEFT — dark statement side */
 .hero-left {
-  background:var(--navy);
+  background:linear-gradient(135deg, #060e1a 0%, #0b1829 50%, #0e1f38 100%);
   padding:80px 64px;
   display:flex; flex-direction:column; justify-content:center;
   position:relative; z-index:1;
@@ -109,13 +109,14 @@ nav {
 .h-eyebrow-dot { width:5px; height:5px; border-radius:50%; background:var(--gold); box-shadow:0 0 8px var(--gold); }
 
 .h-name {
-  font-family:'Bodoni Moda',serif;
-  font-size:clamp(2.6rem,4vw,4.2rem);
-  font-weight:700; line-height:1.06;
-  color:var(--name-color);   /* ← single colour */
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.2rem,5.5vw,5.6rem);
+  font-weight:700; line-height:1.0;
+  color:#ffffff;
   margin-bottom:6px;
   opacity:0; animation:fadeUp .8s .2s ease forwards;
-  letter-spacing:-.01em;
+  letter-spacing:-.02em;
+  text-shadow: 0 2px 32px rgba(200,149,42,0.18);
 }
 
 .h-title {
@@ -126,8 +127,8 @@ nav {
 .h-title strong { color:rgba(255,255,255,0.7); font-weight:500; }
 
 .h-promise {
-  font-family:'Bodoni Moda',serif;
-  font-size:1.3rem; font-style:italic;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.35rem; font-style:italic; font-weight:600;
   color:rgba(255,255,255,0.72); line-height:1.55;
   margin-bottom:16px; max-width:420px;
   opacity:0; animation:fadeUp .8s .35s ease forwards;
@@ -204,7 +205,7 @@ nav {
   background:radial-gradient(circle, rgba(200,149,42,0.08) 0%, transparent 70%);
 }
 .usp-card .usp-label { font-size:.62rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:10px; display:block; }
-.usp-card .usp-headline { font-family:'Bodoni Moda',serif; font-size:1.3rem; font-weight:600; line-height:1.3; margin-bottom:10px; }
+.usp-card .usp-headline { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:600; line-height:1.3; margin-bottom:10px; }
 .usp-card .usp-body { font-size:.82rem; color:rgba(255,255,255,0.5); line-height:1.7; font-weight:300; }
 .cat-pill { display:inline-block; margin-top:14px; padding:4px 14px; background:var(--gold); color:var(--navy); font-size:.62rem; letter-spacing:.18em; text-transform:uppercase; font-weight:700; border-radius:1px; }
 
@@ -212,7 +213,7 @@ nav {
 .stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--bdr2); border:1px solid var(--bdr2); }
 .s-box { background:var(--white); padding:22px 18px; transition:background .2s; text-align:center; }
 .s-box:hover { background:var(--mist); }
-.s-num { font-family:'Bodoni Moda',serif; font-size:2.2rem; font-weight:700; color:var(--gold); display:block; line-height:1; margin-bottom:4px; }
+.s-num { font-family:'Cormorant Garamond',serif; font-size:2.2rem; font-weight:700; color:var(--gold); display:block; line-height:1; margin-bottom:4px; }
 .s-lbl { font-size:.62rem; letter-spacing:.12em; text-transform:uppercase; color:var(--smoke); display:block; }
 
 /* WHY CARD */
@@ -233,7 +234,7 @@ nav {
 .eyebrow-lt { color:var(--gold2); }
 .eyebrow-lt::after { background:var(--gold2); }
 
-.sec-h { font-family:'Bodoni Moda',serif; font-size:clamp(2rem,3vw,2.8rem); font-weight:700; line-height:1.15; color:var(--navy); margin-bottom:12px; }
+.sec-h { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,3vw,2.8rem); font-weight:700; line-height:1.15; color:var(--navy); margin-bottom:12px; }
 .sec-h-lt { color:#fff; }
 .sec-p { font-size:.93rem; color:var(--smoke); max-width:520px; line-height:1.82; font-weight:300; }
 .sec-p-lt { color:rgba(255,255,255,0.42); }
@@ -242,7 +243,7 @@ nav {
 .problem-layout { display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--bdr2); border:1px solid var(--bdr2); margin-top:60px; }
 .prob-card { background:var(--cream); padding:36px 30px; position:relative; transition:background .25s; }
 .prob-card:hover { background:var(--white); }
-.prob-card .prob-q { font-family:'Bodoni Moda',serif; font-size:1.1rem; font-style:italic; color:var(--navy); margin-bottom:14px; line-height:1.4; }
+.prob-card .prob-q { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-style:italic; color:var(--navy); margin-bottom:14px; line-height:1.4; }
 .prob-card .prob-a { font-size:.84rem; color:var(--smoke); line-height:1.75; font-weight:300; }
 .prob-card .prob-a strong { color:var(--navy); font-weight:600; }
 .prob-icon { font-size:1.6rem; margin-bottom:18px; }
@@ -254,10 +255,10 @@ nav {
 .exp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--bdr2); border:1px solid var(--bdr2); }
 .exp-card { background:var(--cream); padding:36px 30px; position:relative; transition:background .25s; cursor:default; }
 .exp-card:hover { background:var(--white); }
-.exp-num { font-family:'Bodoni Moda',serif; font-size:1.8rem; font-weight:700; color:rgba(11,24,41,0.06); position:absolute; top:18px; right:20px; transition:color .25s; }
+.exp-num { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:700; color:rgba(11,24,41,0.06); position:absolute; top:18px; right:20px; transition:color .25s; }
 .exp-card:hover .exp-num { color:var(--gold); }
 .exp-ico { font-size:1.4rem; margin-bottom:18px; }
-.exp-card h3 { font-family:'Bodoni Moda',serif; font-size:1.05rem; font-weight:600; color:var(--navy); margin-bottom:10px; line-height:1.3; }
+.exp-card h3 { font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-weight:600; color:var(--navy); margin-bottom:10px; line-height:1.3; }
 .exp-card p { font-size:.82rem; color:var(--smoke); line-height:1.72; font-weight:300; }
 .exp-tags { display:flex; flex-wrap:wrap; gap:5px; margin-top:14px; }
 .etag { font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); border:1px solid var(--border); padding:3px 8px; border-radius:20px; }
@@ -267,7 +268,7 @@ nav {
 .proc-card { padding:36px 28px; position:relative; }
 .proc-card::after { content:''; position:absolute; right:0; top:20%; bottom:20%; width:1px; background:rgba(200,149,42,0.12); }
 .proc-card:last-child::after { display:none; }
-.proc-step { font-family:'Bodoni Moda',serif; font-size:2.5rem; font-weight:700; color:rgba(200,149,42,0.15); display:block; margin-bottom:16px; line-height:1; }
+.proc-step { font-family:'Cormorant Garamond',serif; font-size:2.5rem; font-weight:700; color:rgba(200,149,42,0.15); display:block; margin-bottom:16px; line-height:1; }
 .proc-card h3 { font-size:.85rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold2); font-weight:600; margin-bottom:12px; }
 .proc-card p { font-size:.82rem; color:rgba(255,255,255,0.42); line-height:1.72; font-weight:300; }
 
@@ -292,7 +293,7 @@ nav {
 .offices-list { display:flex; flex-direction:column; gap:2px; }
 .ofc { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); padding:14px 20px; display:flex; justify-content:space-between; align-items:center; transition:background .2s; }
 .ofc:hover { background:rgba(255,255,255,0.07); }
-.ofc-city { font-family:'Bodoni Moda',serif; font-size:.98rem; font-weight:600; color:var(--gold2); }
+.ofc-city { font-family:'Cormorant Garamond',serif; font-size:.98rem; font-weight:600; color:var(--gold2); }
 .ofc-state { font-size:.7rem; color:rgba(255,255,255,0.32); margin-top:2px; }
 .ofc-arr { color:var(--gold); opacity:.4; font-size:.85rem; }
 
@@ -303,7 +304,7 @@ nav {
 .p-card.you { background:var(--navy); }
 .p-card.you:hover { background:var(--navy2); }
 .you-badge { position:absolute; top:14px; right:14px; font-size:.56rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold2); border:1px solid rgba(200,149,42,0.35); padding:3px 8px; font-weight:600; }
-.p-name { font-family:'Bodoni Moda',serif; font-size:.98rem; font-weight:600; color:var(--navy); margin-bottom:4px; line-height:1.25; }
+.p-name { font-family:'Cormorant Garamond',serif; font-size:.98rem; font-weight:600; color:var(--navy); margin-bottom:4px; line-height:1.25; }
 .p-card.you .p-name { color:var(--name-color); }
 .p-role { font-size:.63rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin-bottom:11px; }
 .p-card.you .p-role { color:var(--gold2); }
@@ -317,7 +318,7 @@ nav {
 
 .admin-panel { background:var(--mist); border:1px solid var(--bdr2); border-left:3px solid var(--gold); padding:36px; margin-bottom:36px; display:none; }
 .admin-panel.open { display:block; }
-.admin-panel h3 { font-family:'Bodoni Moda',serif; font-size:1.35rem; color:var(--navy); margin-bottom:22px; }
+.admin-panel h3 { font-family:'Cormorant Garamond',serif; font-size:1.35rem; color:var(--navy); margin-bottom:22px; }
 .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
 .fg { display:flex; flex-direction:column; gap:6px; }
 .fg.full { grid-column:1/-1; }
@@ -334,7 +335,7 @@ nav {
 .ins-card:hover { border-bottom-color:var(--gold); transform:translateY(-4px); box-shadow:0 12px 36px rgba(0,0,0,.07); }
 .ins-body { padding:28px 24px 20px; }
 .ins-cat { font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:11px; display:block; }
-.ins-card h3 { font-family:'Bodoni Moda',serif; font-size:1.05rem; font-weight:600; color:var(--navy); line-height:1.35; margin-bottom:10px; }
+.ins-card h3 { font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-weight:600; color:var(--navy); line-height:1.35; margin-bottom:10px; }
 .ins-card p { font-size:.8rem; color:var(--smoke); line-height:1.7; font-weight:300; }
 .ins-foot { padding:12px 24px; border-top:1px solid var(--bdr2); display:flex; align-items:center; justify-content:space-between; }
 .ins-date { font-size:.68rem; color:var(--smoke); }
@@ -350,7 +351,7 @@ nav {
   display:flex; align-items:center; justify-content:space-between;
   gap:32px; flex-wrap:wrap;
 }
-.cta-band h2 { font-family:'Bodoni Moda',serif; font-size:clamp(1.6rem,2.5vw,2.2rem); font-weight:700; color:var(--navy); line-height:1.2; max-width:560px; }
+.cta-band h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(1.6rem,2.5vw,2.2rem); font-weight:700; color:var(--navy); line-height:1.2; max-width:560px; }
 .cta-band .cta-right { display:flex; gap:14px; flex-wrap:wrap; flex-shrink:0; }
 .btn-dark { background:var(--navy); color:var(--gold2); padding:14px 30px; font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; border:none; cursor:pointer; text-decoration:none; display:inline-block; transition:background .2s; }
 .btn-dark:hover { background:var(--navy2); }
@@ -438,6 +439,7 @@ footer a:hover { color:var(--gold2); }
     <div class="h-eyebrow"><span class="h-eyebrow-dot"></span>Designated Partner · Chennai</div>
 
     <h1 class="h-name">CA Narayan Mishra</h1>
+    <div style="width:64px;height:3px;background:var(--gold);margin:10px 0 20px;opacity:0;animation:fadeUp .8s .25s ease forwards;"></div>
 
     <p class="h-title">G R Kumar & Co LLP</p>
 
