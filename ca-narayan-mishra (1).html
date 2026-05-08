@@ -7,6 +7,8 @@
 <meta name="description" content="CA Narayan Mishra — Designated Partner, G R Kumar & Co LLP (Category I CA Firm). Statutory Audit, Internal Audit, GST, Tax Planning, Financial Advisory. Chennai.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <style>
 /* ── TOKENS ── */
 :root {
@@ -408,6 +410,104 @@ footer a:hover { color:var(--gold2); }
   .process-grid{grid-template-columns:1fr;}
   .cta-band{flex-direction:column;align-items:flex-start;}
 }
+
+/* ══ WEEKLY REGULATORY UPDATE STYLES ══════════════════════════ */
+.wru-wrap { max-width:1100px; margin:0 auto; }
+
+/* Issue meta bar */
+.issue-meta { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:32px; }
+.im-field { display:flex; flex-direction:column; gap:5px; }
+.im-field label { font-size:.6rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+.im-field input { background:var(--mist); border:1px solid rgba(7,17,31,.1); color:var(--navy); padding:9px 12px; font-family:'DM Sans',sans-serif; font-size:.88rem; outline:none; transition:border-color .2s; }
+.im-field input:focus { border-color:var(--gold); }
+
+/* Category tabs */
+.cat-tabs { display:flex; gap:2px; margin-bottom:28px; flex-wrap:wrap; }
+.cat-tab { padding:8px 18px; font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; border:none; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all .2s; background:rgba(7,17,31,.06); color:var(--muted); }
+.cat-tab:hover { background:rgba(7,17,31,.12); color:var(--navy); }
+.cat-tab.active { color:#fff; }
+.cat-tab[data-cat="GST"].active        { background:#e07b3a; }
+.cat-tab[data-cat="Direct Tax"].active { background:#3a7be0; }
+.cat-tab[data-cat="MCA"].active        { background:#7b3ae0; }
+.cat-tab[data-cat="RBI / FEMA"].active { background:#3aa87b; }
+.cat-tab[data-cat="SEBI"].active       { background:#e0a63a; }
+.cat-tab[data-cat="ICAI"].active       { background:#e03a6a; }
+
+/* Add update form */
+.add-update-form { background:var(--mist); border:1px solid rgba(7,17,31,.08); border-left:3px solid var(--gold); padding:28px; margin-bottom:28px; display:none; }
+.add-update-form.open { display:block; }
+.auf-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+.auf-field { display:flex; flex-direction:column; gap:5px; }
+.auf-field.full { grid-column:1/-1; }
+.auf-field label { font-size:.6rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+.auf-field input, .auf-field textarea, .auf-field select { background:#fff; border:1px solid rgba(7,17,31,.1); color:var(--navy); padding:9px 12px; font-family:'DM Sans',sans-serif; font-size:.85rem; outline:none; transition:border-color .2s; resize:vertical; }
+.auf-field input:focus, .auf-field textarea:focus, .auf-field select:focus { border-color:var(--gold); }
+.auf-field textarea { min-height:72px; }
+
+/* Update cards grid */
+.updates-by-cat { display:flex; flex-direction:column; gap:24px; }
+.cat-section { border:1px solid rgba(7,17,31,.08); overflow:hidden; }
+.cat-sec-hdr { display:flex; align-items:center; justify-content:space-between; padding:12px 18px; }
+.cat-sec-hdr .csh-name { font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#fff; display:flex; align-items:center; gap:8px; }
+.cat-sec-hdr .csh-count { font-size:.65rem; color:rgba(255,255,255,.6); background:rgba(255,255,255,.15); padding:2px 9px; border-radius:10px; }
+.cat-sec-body { background:#fff; }
+.upd-row { display:flex; gap:0; border-bottom:1px solid rgba(7,17,31,.06); transition:background .2s; }
+.upd-row:last-child { border-bottom:none; }
+.upd-row:hover { background:var(--mist); }
+.upd-type-col { width:90px; flex-shrink:0; padding:14px 10px; display:flex; align-items:flex-start; }
+.upd-type-badge { font-size:.55rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:3px 7px; color:#fff; line-height:1.3; text-align:center; }
+.upd-content-col { flex:1; padding:14px 16px; }
+.upd-title { font-size:.88rem; font-weight:600; color:var(--navy); line-height:1.35; margin-bottom:4px; }
+.upd-summary { font-size:.78rem; color:var(--muted); line-height:1.6; font-weight:300; margin-bottom:4px; }
+.upd-action { font-size:.72rem; color:var(--gold); font-weight:600; }
+.upd-action::before { content:'→ '; }
+.upd-del-col { width:36px; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+.upd-del { width:22px; height:22px; background:rgba(224,82,82,.1); border:1px solid rgba(224,82,82,.2); color:#e05252; font-size:.7rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s; border-radius:50%; }
+.upd-del:hover { background:#e05252; color:#fff; }
+
+/* Action items */
+.action-wrap { background:var(--navy); padding:20px 24px; margin-top:24px; }
+.action-wrap-hdr { font-size:.65rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:14px; }
+.action-input-row { display:flex; gap:8px; margin-bottom:12px; }
+.action-input-row input { flex:1; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); color:#fff; padding:9px 12px; font-family:'DM Sans',sans-serif; font-size:.83rem; outline:none; }
+.action-input-row input:focus { border-color:var(--gold); }
+.action-input-row select { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); color:#fff; padding:9px 10px; font-family:'DM Sans',sans-serif; font-size:.78rem; outline:none; }
+.action-input-row button { padding:9px 14px; background:var(--gold); color:var(--navy); border:none; font-family:'DM Sans',sans-serif; font-size:.72rem; font-weight:700; cursor:pointer; letter-spacing:.08em; }
+.action-items-list { display:flex; flex-direction:column; gap:4px; }
+.ai-row { display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06); padding:8px 12px; }
+.ai-num { font-size:.65rem; font-weight:700; color:var(--gold); width:18px; flex-shrink:0; }
+.ai-text { flex:1; font-size:.78rem; color:rgba(255,255,255,.6); line-height:1.4; }
+.ai-prio { font-size:.58rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:2px 7px; border-radius:2px; }
+.ai-prio.High   { background:rgba(224,82,82,.15); color:#e05252; }
+.ai-prio.Medium { background:rgba(224,166,58,.15); color:#e0a63a; }
+.ai-prio.Low    { background:rgba(58,170,123,.15); color:#3aaa7b; }
+.ai-del { width:18px; height:18px; background:transparent; border:none; color:rgba(255,255,255,.25); cursor:pointer; font-size:.7rem; }
+.ai-del:hover { color:#e05252; }
+
+/* Toolbar */
+.wru-toolbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:14px; }
+.wru-toolbar-left h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(1.8rem,2.8vw,2.4rem); font-weight:700; color:var(--navy); margin-bottom:4px; }
+.wru-toolbar-left p  { font-size:.85rem; color:var(--muted); font-weight:300; }
+.wru-toolbar-btns { display:flex; gap:8px; flex-wrap:wrap; }
+.wru-btn { display:flex; align-items:center; gap:7px; padding:10px 18px; font-family:'DM Sans',sans-serif; font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; border:none; cursor:pointer; transition:all .2s; }
+.wru-btn-gold  { background:var(--gold); color:var(--navy); }
+.wru-btn-gold:hover { background:var(--gold2); transform:translateY(-1px); }
+.wru-btn-navy  { background:var(--navy); color:#fff; }
+.wru-btn-navy:hover { background:var(--navy2); }
+.wru-btn-li    { background:#0a66c2; color:#fff; }
+.wru-btn-li:hover { background:#0858a8; }
+.wru-btn-add   { background:transparent; color:var(--gold); border:1px solid var(--border); }
+.wru-btn-add:hover { background:var(--gold); color:var(--navy); }
+
+/* Empty state */
+.cat-empty { padding:32px; text-align:center; color:var(--muted); font-size:.82rem; background:#fff; }
+
+@media(max-width:768px){
+  .issue-meta { grid-template-columns:1fr; }
+  .auf-grid   { grid-template-columns:1fr; }
+  .wru-toolbar { flex-direction:column; align-items:flex-start; }
+}
+/* END WRU STYLES */
 </style>
 </head>
 <body>
@@ -796,42 +896,100 @@ footer a:hover { color:var(--gold2); }
 
 <!-- ═══════════════ WEEKLY INSIGHTS ═══════════════ -->
 <section class="sec sec-alt" id="insights">
-  <div class="ins-toolbar">
-    <div>
-      <div class="eyebrow">Thought Leadership</div>
-      <h2 class="sec-h">Weekly Insights</h2>
-      <p class="sec-p">Tax alerts, regulatory updates and financial perspectives — every week.</p>
+<div class="wru-wrap">
+
+  <!-- TOOLBAR -->
+  <div class="wru-toolbar">
+    <div class="wru-toolbar-left">
+      <div class="eyebrow">Weekly Regulatory Update</div>
+      <h2>Regulatory Digest</h2>
+      <p>GST · Direct Tax · MCA · RBI/FEMA · SEBI · ICAI — published weekly, downloadable as PDF, shareable on LinkedIn.</p>
     </div>
-    <button class="pub-btn" onclick="toggleAdmin()">✏️ &nbsp;Post New Insight</button>
+    <div class="wru-toolbar-btns">
+      <button class="wru-btn wru-btn-add" onclick="toggleAddForm()">✏️ Add Update</button>
+      <button class="wru-btn wru-btn-gold" onclick="downloadPDF()">⬇ Download PDF</button>
+      <button class="wru-btn wru-btn-li"  onclick="shareOnLinkedIn()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        Share LinkedIn
+      </button>
+    </div>
   </div>
 
-  <div class="admin-panel" id="adminPanel">
-    <h3>Publish a Weekly Insight</h3>
-    <div class="form-row">
-      <div class="fg"><label>Headline *</label><input type="text" id="insTitle" placeholder="e.g. CBDT Extends ITR Deadline for Audit Cases…"></div>
-      <div class="fg"><label>Category *</label>
-        <select id="insCategory">
-          <option value="">Select…</option>
-          <option>Direct Tax</option><option>GST Update</option>
-          <option>Regulatory Alert</option><option>Audit & Assurance</option>
-          <option>Company Law</option><option>Practice Insight</option>
+  <!-- ISSUE META -->
+  <div class="issue-meta">
+    <div class="im-field"><label>Week Number</label><input type="text" id="wru-week" placeholder="e.g. W19" value="W19"></div>
+    <div class="im-field"><label>Date</label><input type="text" id="wru-date" placeholder="e.g. 7 May 2025" value=""></div>
+    <div class="im-field"><label>Period Covered</label><input type="text" id="wru-period" placeholder="e.g. 1–7 May 2025" value=""></div>
+  </div>
+
+  <!-- CATEGORY TABS -->
+  <div class="cat-tabs">
+    <button class="cat-tab active" data-cat="GST"        onclick="selectCat(this)">GST</button>
+    <button class="cat-tab"        data-cat="Direct Tax"  onclick="selectCat(this)">Direct Tax</button>
+    <button class="cat-tab"        data-cat="MCA"         onclick="selectCat(this)">MCA</button>
+    <button class="cat-tab"        data-cat="RBI / FEMA"  onclick="selectCat(this)">RBI / FEMA</button>
+    <button class="cat-tab"        data-cat="SEBI"        onclick="selectCat(this)">SEBI</button>
+    <button class="cat-tab"        data-cat="ICAI"        onclick="selectCat(this)">ICAI</button>
+  </div>
+
+  <!-- ADD UPDATE FORM -->
+  <div class="add-update-form" id="addUpdateForm">
+    <div class="auf-grid">
+      <div class="auf-field">
+        <label>Category</label>
+        <select id="auf-cat">
+          <option value="GST">GST</option>
+          <option value="Direct Tax">Direct Tax</option>
+          <option value="MCA">MCA</option>
+          <option value="RBI / FEMA">RBI / FEMA</option>
+          <option value="SEBI">SEBI</option>
+          <option value="ICAI">ICAI</option>
         </select>
       </div>
+      <div class="auf-field">
+        <label>Update Type</label>
+        <select id="auf-type">
+          <option>Notification</option><option>Circular</option>
+          <option>Advisory</option><option>New Law</option>
+          <option>Deadline</option><option>Portal</option><option>Clarification</option>
+        </select>
+      </div>
+      <div class="auf-field full">
+        <label>Headline *</label>
+        <input type="text" id="auf-title" placeholder="e.g. CBDT extends ITR deadline for audit cases to 15 November 2025">
+      </div>
+      <div class="auf-field full">
+        <label>Summary</label>
+        <textarea id="auf-summary" placeholder="Brief explanation — what changed, who is affected, key dates…"></textarea>
+      </div>
+      <div class="auf-field full">
+        <label>Action Required for Clients</label>
+        <input type="text" id="auf-action" placeholder="e.g. File before 15 November — ensure audit is completed first">
+      </div>
     </div>
-    <div class="form-row">
-      <div class="fg full"><label>Card Summary *</label><textarea id="insSummary" placeholder="2–3 sentences shown on the card…"></textarea></div>
-    </div>
-    <div class="form-row">
-      <div class="fg"><label>LinkedIn Post Text (with hashtags & CTA)</label><textarea id="insLinkedin" placeholder="Full LinkedIn post ready to share…"></textarea></div>
-      <div class="fg"><label>Reference URL (optional)</label><input type="url" id="insUrl" placeholder="https://…"></div>
-    </div>
-    <div class="form-actions">
-      <button class="btn-primary" onclick="publishInsight()" style="border-radius:1px;">Publish</button>
-      <button class="btn-cancel" onclick="toggleAdmin()">Cancel</button>
+    <div style="display:flex;gap:10px;margin-top:4px;">
+      <button class="wru-btn wru-btn-gold" onclick="addUpdate()">Add Update</button>
+      <button class="wru-btn" style="background:transparent;border:1px solid rgba(7,17,31,.15);color:var(--muted);" onclick="toggleAddForm()">Cancel</button>
     </div>
   </div>
 
-  <div class="ins-grid" id="insightsGrid"></div>
+  <!-- UPDATES BY CATEGORY -->
+  <div class="updates-by-cat" id="updatesByCat"></div>
+
+  <!-- ACTION ITEMS -->
+  <div class="action-wrap" id="actionWrap">
+    <div class="action-wrap-hdr">Key Action Items for Clients</div>
+    <div class="action-input-row">
+      <input type="text" id="ai-input" placeholder="e.g. File GSTR-9 before 30 June 2025…" onkeydown="if(event.key==='Enter')addActionItem()">
+      <select id="ai-prio">
+        <option>High</option><option>Medium</option><option>Low</option>
+      </select>
+      <button onclick="addActionItem()">+ Add</button>
+    </div>
+    <div class="action-items-list" id="actionItemsList"></div>
+  </div>
+
+</div>
 </section>
 
 <!-- ═══════════════ CONTACT ═══════════════ -->
@@ -906,65 +1064,494 @@ footer a:hover { color:var(--gold2); }
 </footer>
 
 <script>
-let insights=[
-  {id:1,title:"Budget 2025-26: Direct Tax Changes You Cannot Afford to Miss",category:"Direct Tax",
-   summary:"The Union Budget 2025-26 revised income tax slabs, raised TDS thresholds across key sections, and expanded presumptive taxation. If you haven't reviewed your FY26 tax plan yet, now is the time.",
-   date:"01 May 2025",
-   linkedinText:"📢 Budget Tax Alert | CA Narayan Mishra · G R Kumar & Co LLP\n\nBudget 2025-26 is out. Here is what matters for your business and personal tax planning right now.\n\n🔑 Key Direct Tax highlights:\n✅ Revised income tax slabs under the new regime — more savings for many\n✅ Higher TDS threshold limits across multiple sections\n✅ Expanded presumptive taxation scope for professionals\n✅ Revised LTCG & STCG rates\n\nThese changes can meaningfully reduce your tax burden — if planned right.\n\nBook a free 30-minute call with me to review your FY26 strategy.\n\n📞 +91 90873 64611 | narayan@grkllp.in\n\n#Budget2025 #DirectTax #TaxPlanning #IncomeTax #CharteredAccountant #GRKLaw #CANarayanMishra",url:""},
-  {id:2,title:"GSTR-9 Filing Season: Top 5 Errors That Attract GST Scrutiny",category:"GST Update",
-   summary:"With the GSTR-9 deadline approaching, the same costly errors keep resurfacing — GSTR-1/3B mismatches, excess ITC claims, and missed RCM disclosures. Here's how to file clean this year.",
-   date:"24 Apr 2025",
-   linkedinText:"📢 GST Alert | CA Narayan Mishra · G R Kumar & Co LLP\n\nGSTR-9 season is here. These 5 errors will attract scrutiny — and most are avoidable.\n\n⚠️ Top GSTR-9 mistakes:\n❌ GSTR-1 vs GSTR-3B mismatch (most common)\n❌ Excess or understated ITC claims\n❌ Errors in HSN summary reporting\n❌ Unreported RCM liabilities\n❌ Missing debit/credit note adjustments\n\n✅ Start reconciliation now — not 2 days before deadline\n✅ Match books vs GSTR-2B line by line\n✅ Review Rule 42/43 ITC reversals\n\nNeed end-to-end GSTR-9 support? I have got you covered.\n\n📞 +91 90873 64611 | narayan@grkllp.in\n\n#GST #GSTR9 #AnnualReturn #IndirectTax #GRKLaw #CANarayanMishra",url:""},
-  {id:3,title:"Why Your Business Needs Internal Audit — Even If You Are an SME",category:"Audit & Assurance",
-   summary:"Internal audit is not just for large companies. At the growth stage, a focused risk-based audit framework catches control gaps before they become expensive failures — and costs a fraction of what one missed problem would.",
-   date:"17 Apr 2025",
-   linkedinText:"📢 Practice Insight | CA Narayan Mishra · G R Kumar & Co LLP\n\n'We are too small for internal audit.'\n\nThis is one of the most expensive beliefs an SME owner can hold.\n\nHere is the truth:\n🔍 Financial irregularities happen most where no one is watching\n📉 Growth-stage companies stall because their processes did not scale\n✅ A practical, risk-based internal audit framework costs far less than a single missed fraud or control failure\n\nYou do not need a big firm or a lengthy engagement. You need a focused, quarterly review that actually fits your business.\n\nThat is exactly what I design for growing businesses.\n\n📞 +91 90873 64611 | narayan@grkllp.in\n\n#InternalAudit #SME #RiskManagement #BusinessGrowth #CharteredAccountant #GRKLaw #CANarayanMishra",url:""}
-];
-let nextId=4;
 
-function renderInsights(){
-  const g=document.getElementById('insightsGrid');
-  if(!insights.length){g.innerHTML=`<div class="ins-empty"><p>No insights yet — click <strong>Post New Insight</strong> to publish your first update.</p></div>`;return;}
-  g.innerHTML=[...insights].reverse().map(i=>`
-    <div class="ins-card">
-      <div class="ins-body"><span class="ins-cat">${i.category}</span><h3>${i.title}</h3><p>${i.summary}</p></div>
-      <div class="ins-foot">
-        <span class="ins-date">🗓 ${i.date}</span>
-        <a class="li-btn" href="javascript:void(0)" onclick="shareLinkedIn(${i.id})">
-          <svg viewBox="0 0 24 24" fill="#0a66c2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          Share on LinkedIn
-        </a>
+/* ══════════════════════════════════════════
+   WEEKLY REGULATORY UPDATE ENGINE
+══════════════════════════════════════════ */
+const CAT_COLOURS = {
+  'GST':        '#e07b3a',
+  'Direct Tax': '#3a7be0',
+  'MCA':        '#7b3ae0',
+  'RBI / FEMA': '#3aa87b',
+  'SEBI':       '#e0a63a',
+  'ICAI':       '#e03a6a',
+};
+const CATS = ['GST','Direct Tax','MCA','RBI / FEMA','SEBI','ICAI'];
+
+let updates     = [];  // {id,category,type,title,summary,action}
+let actionItems = [];  // {id,text,priority}
+let nextUpdId   = 1;
+let nextAiId    = 1;
+let activeCat   = 'GST';
+
+// ── Category tab selection ──
+function selectCat(btn){
+  document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  activeCat = btn.dataset.cat;
+  // Safely pre-select category in add form (may not be open)
+  const aufCat = document.getElementById('auf-cat');
+  if(aufCat) aufCat.value = activeCat;
+}
+
+// ── Toggle add form ──
+function toggleAddForm(){
+  const f = document.getElementById('addUpdateForm');
+  f.classList.toggle('open');
+  if(f.classList.contains('open')){
+    const c = document.getElementById('auf-cat');
+    if(c) c.value = activeCat;
+    f.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+}
+
+// ── Add an update ──
+function addUpdate(){
+  const cat    = document.getElementById('auf-cat').value;
+  const type   = document.getElementById('auf-type').value;
+  const title  = document.getElementById('auf-title').value.trim();
+  const summary= document.getElementById('auf-summary').value.trim();
+  const action = document.getElementById('auf-action').value.trim();
+  if(!title){ alert('Please enter a headline.'); return; }
+  updates.push({id:nextUpdId++, category:cat, type, title, summary, action});
+  // Clear fields
+  ['auf-title','auf-summary','auf-action'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('addUpdateForm').classList.remove('open');
+  renderUpdates();
+  // Show the category that was just added
+  // Highlight the correct tab without using .click() (avoids recursion)
+  document.querySelectorAll('.cat-tab').forEach(t=>{
+    t.classList.toggle('active', t.dataset.cat===cat);
+  });
+  activeCat = cat;
+}
+
+// ── Remove an update ──
+function removeUpdate(id){
+  updates = updates.filter(u=>u.id!==id);
+  renderUpdates();
+}
+
+// ── Render all updates grouped by category ──
+function renderUpdates(){
+  const container = document.getElementById('updatesByCat');
+  if(!container) return;
+  const hasSomeUpdates = updates.length > 0;
+  if(!hasSomeUpdates){
+    container.innerHTML = '<div class="cat-empty" style="border:1px solid rgba(7,17,31,.08);padding:48px;text-align:center;color:var(--muted);">No updates added yet — click <strong>Add Update</strong> to begin building this week&#39;s digest.</div>';
+    return;
+  }
+  let markup = '';
+  CATS.forEach(cat => {
+    const catUpdates = updates.filter(u=>u.category===cat);
+    if(!catUpdates.length) return;
+    const col = CAT_COLOURS[cat];
+    markup += `
+    <div class="cat-section">
+      <div class="cat-sec-hdr" style="background:${col};">
+        <div class="csh-name">
+          <span>${cat}</span>
+          <span class="csh-count">${catUpdates.length} update${catUpdates.length!==1?'s':''}</span>
+        </div>
       </div>
+      <div class="cat-sec-body">
+        ${catUpdates.map(u=>`
+        <div class="upd-row">
+          <div class="upd-type-col">
+            <span class="upd-type-badge" style="background:${col};">${u.type}</span>
+          </div>
+          <div class="upd-content-col">
+            <div class="upd-title">${u.title}</div>
+            ${u.summary ? `<div class="upd-summary">${u.summary}</div>` : ''}
+            ${u.action  ? `<div class="upd-action">${u.action}</div>`  : ''}
+          </div>
+          <div class="upd-del-col">
+            <button class="upd-del" onclick="removeUpdate(${u.id})" title="Remove">✕</button>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  });
+  container.innerHTML = markup;
+}
+
+// ── Action items ──
+function addActionItem(){
+  const text = document.getElementById('ai-input').value.trim();
+  const prio = document.getElementById('ai-prio').value;
+  if(!text) return;
+  actionItems.push({id:nextAiId++, text, priority:prio});
+  document.getElementById('ai-input').value = '';
+  renderActionItems();
+}
+function removeActionItem(id){
+  actionItems = actionItems.filter(a=>a.id!==id);
+  renderActionItems();
+}
+function renderActionItems(){
+  const list = document.getElementById('actionItemsList');
+  if(!list) return;
+  if(!actionItems.length){
+    list.innerHTML = '<div style="font-size:.75rem;color:rgba(255,255,255,.3);padding:8px 0;">No action items yet — add deadlines and key tasks above</div>';
+    return;
+  }
+  list.innerHTML = actionItems.map((a,i)=>`
+    <div class="ai-row">
+      <span class="ai-num">${i+1}</span>
+      <span class="ai-text">${a.text}</span>
+      <span class="ai-prio ${a.priority}">${a.priority}</span>
+      <button class="ai-del" onclick="removeActionItem(${a.id})">✕</button>
     </div>`).join('');
 }
 
-function shareLinkedIn(id){
-  const i=insights.find(x=>x.id===id);if(!i)return;
-  const txt=encodeURIComponent(i.linkedinText||`${i.title}\n\n${i.summary}\n\n#GRKumar #CANarayanMishra #CharteredAccountant`);
-  const url=i.url?`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(i.url)}&summary=${txt}`:`https://www.linkedin.com/feed/?shareActive=true&text=${txt}`;
-  window.open(url,'_blank','width=620,height=620');
+// ── LinkedIn share ──
+function shareOnLinkedIn(){
+  const week   = document.getElementById('wru-week').value   || 'this week';
+  const period = document.getElementById('wru-period').value || '';
+  const cats   = [...new Set(updates.map(u=>u.category))];
+  const total  = updates.length;
+  if(!total){ alert('Add at least one update before sharing.'); return; }
+
+  let post = `📢 Weekly Regulatory Update | ${week}${period?' — '+period:''}
+CA Narayan Mishra · G R Kumar & Co LLP
+
+`;
+  post += `${total} update${total!==1?'s':''} this week covering: ${cats.join(' · ')}
+
+`;
+
+  CATS.forEach(cat=>{
+    const catU = updates.filter(u=>u.category===cat);
+    if(!catU.length) return;
+    post += `🔹 ${cat}
+`;
+    catU.forEach(u=>{ post += `• ${u.title}
+`; });
+    post += '
+';
+  });
+
+  if(actionItems.length){
+    post += `✅ Key Actions:
+`;
+    actionItems.slice(0,5).forEach((a,i)=>{ post += `${i+1}. ${a.text}
+`; });
+    post += '
+';
+  }
+
+  post += `📞 +91 90873 64611 | narayan@grkllp.in
+
+`;
+  post += `#WeeklyUpdate #RegulatoryUpdate #GST #DirectTax #MCA #CharteredAccountant #GRKumar #CANarayanMishra #Chennai`;
+
+  const url = 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(post);
+  window.open(url, '_blank', 'width=640,height=640');
 }
-function toggleAdmin(){
-  const p=document.getElementById('adminPanel');
-  p.classList.toggle('open');
-  if(p.classList.contains('open'))p.scrollIntoView({behavior:'smooth',block:'nearest'});
+
+// ══════════════════════════════════════════
+//  PDF GENERATOR — jsPDF + autoTable
+//  Cover · TOC · Category Sections · Actions
+// ══════════════════════════════════════════
+function downloadPDF(){
+  if(!updates.length){ alert('Add at least one update before downloading.'); return; }
+  if(typeof window.jspdf === 'undefined'){
+    alert('PDF library not loaded yet — please wait a moment and try again.'); return;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation:'portrait', unit:'mm', format:'a4' });
+
+  const W = 210, H = 297;
+  const ML = 18, MR = 18, MT = 24, MB = 18;
+  const CW = W - ML - MR;
+
+  const NAVY  = [7,  17, 31];
+  const NAVY2 = [14, 30, 51];
+  const GOLD  = [201,150,58];
+  const GOLD2 = [232,181,90];
+  const CREAM = [248,244,237];
+  const MUTED = [122,143,168];
+  const WHITE = [255,255,255];
+
+  const catRGB = {
+    'GST':        [224,123, 58],
+    'Direct Tax': [ 58,123,224],
+    'MCA':        [123, 58,224],
+    'RBI / FEMA': [ 58,170,123],
+    'SEBI':       [224,166, 58],
+    'ICAI':       [224, 58,106],
+  };
+
+  const week   = document.getElementById('wru-week').value   || 'W—';
+  const date   = document.getElementById('wru-date').value   || new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+  const period = document.getElementById('wru-period').value || '';
+
+  // ── helpers ──
+  function setFill(rgb){ doc.setFillColor(...rgb); }
+  function setTxt(rgb) { doc.setTextColor(...rgb); }
+  function setDraw(rgb){ doc.setDrawColor(...rgb); }
+
+  function hdr(pageNum){
+    setFill(NAVY); doc.rect(0,0,W,MT-2,'F');
+    setFill(GOLD); doc.rect(0,0,3,MT-2,'F');
+    setTxt(GOLD);  doc.setFont('helvetica','bold'); doc.setFontSize(7);
+    doc.text('G R KUMAR & CO LLP', ML+2, 9);
+    setTxt([180,195,210]); doc.setFont('helvetica','normal'); doc.setFontSize(6.5);
+    doc.text(`Weekly Regulatory Update  ·  ${week}  ·  ${date}`, W/2, 9, {align:'center'});
+    doc.text('CA Narayan Mishra', W-MR, 9, {align:'right'});
+    setDraw(GOLD); doc.setLineWidth(0.4);
+    doc.line(ML, MT-2, W-MR, MT-2);
+  }
+  function ftr(pageNum){
+    setDraw([210,205,195]); doc.setLineWidth(0.3);
+    doc.line(ML, H-MB+3, W-MR, H-MB+3);
+    setTxt(MUTED); doc.setFont('helvetica','italic'); doc.setFontSize(6);
+    doc.text('For informational purposes only — does not constitute legal or tax advice.', ML, H-MB+7);
+    setTxt(NAVY); doc.setFont('helvetica','bold'); doc.setFontSize(8);
+    doc.text(String(pageNum), W-MR, H-MB+7, {align:'right'});
+    setTxt(MUTED); doc.setFont('helvetica','normal'); doc.setFontSize(6);
+    doc.text('PAGE', W-MR, H-MB+3.5, {align:'right'});
+  }
+
+  // ══ PAGE 1: COVER ══
+  setFill(NAVY); doc.rect(0,0,W,H,'F');
+  // Grid lines (subtle, no opacity tricks needed)
+  doc.setLineWidth(0.12); doc.setDrawColor(30,45,70);
+  for(let x=0;x<W;x+=18){ doc.line(x,0,x,H); }
+  for(let yg=0;yg<H;yg+=18){ doc.line(0,yg,W,yg); }
+  // Gold top bar
+  setFill(GOLD); doc.rect(0,0,W,6,'F');
+  // Gold left bar
+  doc.rect(0,0,3,H,'F');
+
+  // Week badge box
+  setFill(NAVY2); doc.roundedRect(ML, H*0.35, W-ML-MR, 62, 2,2,'F');
+  setDraw(GOLD); doc.setLineWidth(0.5);
+  doc.roundedRect(ML, H*0.35, W-ML-MR, 62, 2,2,'S');
+
+  const bx = H*0.35;
+  setTxt(GOLD2); doc.setFont('helvetica','bold'); doc.setFontSize(9);
+  doc.text(`${week.toUpperCase()}  ·  ${date.toUpperCase()}`, W/2, bx+12, {align:'center'});
+
+  setTxt(WHITE); doc.setFont('helvetica','bold'); doc.setFontSize(24);
+  doc.text('Weekly Regulatory', W/2, bx+28, {align:'center'});
+  setTxt(GOLD2); doc.setFont('helvetica','bolditalic'); doc.setFontSize(24);
+  doc.text('Update', W/2, bx+40, {align:'center'});
+
+  setTxt([160,178,198]); doc.setFont('helvetica','normal'); doc.setFontSize(9);
+  if(period) doc.text(period, W/2, bx+52, {align:'center'});
+
+  // Category pills
+  const presentCats = CATS.filter(c=>updates.some(u=>u.category===c));
+  let px = ML + 8;
+  const py = bx + 58;
+  presentCats.forEach(cat=>{
+    const rgb = catRGB[cat];
+    const tw  = doc.getTextWidth(cat) + 8;
+    setFill(rgb); doc.roundedRect(px, py-4, tw, 7, 1,1,'F');
+    setTxt(WHITE); doc.setFont('helvetica','bold'); doc.setFontSize(6.5);
+    doc.text(cat, px+4, py+1);
+    px += tw + 5;
+  });
+
+  // Stat boxes
+  const statCats = CATS.filter(c=>updates.some(u=>u.category===c));
+  const bw = (W-ML-MR) / statCats.length;
+  const sY = H*0.35 - 26;
+  statCats.forEach((cat,i)=>{
+    const cnt = updates.filter(u=>u.category===cat).length;
+    const bxs = ML + i*bw;
+    setFill(NAVY2); doc.rect(bxs, sY, bw-1, 22,'F');
+    setFill(catRGB[cat]); doc.rect(bxs, sY, bw-1, 1,'F');
+    setTxt(GOLD2); doc.setFont('helvetica','bold'); doc.setFontSize(16);
+    doc.text(String(cnt), bxs+bw/2, sY+13, {align:'center'});
+    setTxt(MUTED); doc.setFont('helvetica','normal'); doc.setFontSize(6);
+    doc.text(cat.toUpperCase(), bxs+bw/2, sY+19, {align:'center'});
+  });
+
+  // Author block
+  setFill(GOLD); doc.rect(ML, H-36, W-ML-MR, 0.4,'F');
+  setTxt(WHITE); doc.setFont('helvetica','bold'); doc.setFontSize(11);
+  doc.text('CA Narayan Mishra', W/2, H-27, {align:'center'});
+  setTxt(GOLD); doc.setFont('helvetica','normal'); doc.setFontSize(7);
+  doc.text('DESIGNATED PARTNER  ·  G R KUMAR & CO LLP  ·  CATEGORY I CA FIRM', W/2, H-20, {align:'center'});
+  setTxt([120,140,160]); doc.setFontSize(6.5);
+  doc.text('+91 90873 64611  ·  narayan@grkllp.in  ·  Chennai', W/2, H-14, {align:'center'});
+
+  // ══ PAGE 2: TABLE OF CONTENTS ══
+  doc.addPage(); hdr(2); ftr(2);
+  let y = MT + 6;
+  setTxt(NAVY); doc.setFont('helvetica','bold'); doc.setFontSize(16);
+  doc.text('Table of Contents', ML, y); y += 4;
+  setFill(GOLD); doc.rect(ML, y, CW, 0.6,'F'); y += 8;
+
+  // TOC entries — calculate page numbers
+  // Page 1=Cover, 2=TOC, content starts page 3
+  const contentStartPage = 3;
+  const catPageMap = {};
+  let pageCounter = contentStartPage;
+  CATS.forEach(cat=>{
+    const catU = updates.filter(u=>u.category===cat);
+    if(!catU.length) return;
+    catPageMap[cat] = pageCounter;
+    // Estimate how many pages this category takes (rough: 1 page per 4 updates)
+    pageCounter += Math.ceil(catU.length / 4);
+  });
+  const actionPage = pageCounter;
+
+  // Draw TOC rows
+  let tocIdx = 1;
+  const tocItems = [];
+  CATS.forEach(cat=>{
+    if(!catPageMap[cat]) return;
+    tocItems.push({label: cat, page: catPageMap[cat], level:0, cat});
+  });
+  if(actionItems.length) tocItems.push({label:'Key Action Items', page:actionPage, level:0, cat:null});
+
+  tocItems.forEach(item=>{
+    const rgb = item.cat ? catRGB[item.cat] : NAVY;
+    // Colour dot
+    setFill(rgb); doc.circle(ML+3, y-1, 1.5,'F');
+    // Label
+    setTxt(NAVY); doc.setFont('helvetica','bold'); doc.setFontSize(10);
+    doc.text(item.label, ML+8, y);
+    // Dots
+    setTxt(MUTED); doc.setFont('helvetica','normal'); doc.setFontSize(9);
+    const dots = '.'.repeat(80);
+    doc.text(dots, ML+8+doc.getTextWidth(item.label)+2, y, {maxWidth: CW-28});
+    // Page number
+    setTxt(NAVY); doc.setFont('helvetica','bold'); doc.setFontSize(10);
+    doc.text(String(item.page), W-MR, y, {align:'right'});
+    y += 10; tocIdx++;
+  });
+
+  // ══ CONTENT PAGES ══
+  let currentPage = 2;
+  CATS.forEach(cat=>{
+    const catU = updates.filter(u=>u.category===cat);
+    if(!catU.length) return;
+    const rgb = catRGB[cat];
+
+    doc.addPage(); currentPage++;
+    hdr(currentPage); ftr(currentPage);
+    y = MT + 6;
+
+    // Section header band
+    setFill(rgb); doc.rect(ML, y, CW, 10,'F');
+    setTxt(WHITE); doc.setFont('helvetica','bold'); doc.setFontSize(11);
+    doc.text(cat.toUpperCase(), ML+5, y+7);
+    doc.setFont('helvetica','normal'); doc.setFontSize(8);
+    doc.text(`${catU.length} update${catU.length!==1?'s':''}`, W-MR-2, y+7, {align:'right'});
+    y += 14;
+
+    // Each update as a table row
+    catU.forEach(u=>{
+      const bodyLines = doc.splitTextToSize(u.summary||'', CW-42);
+      const actionLines = u.action ? doc.splitTextToSize('→ '+u.action, CW-42) : [];
+      const rowH = 8 + (bodyLines.length * 4.2) + (actionLines.length * 3.8) + 6;
+
+      // Check page break
+      if(y + rowH > H - MB - 5){
+        doc.addPage(); currentPage++;
+        hdr(currentPage); ftr(currentPage);
+        y = MT + 6;
+      }
+
+      // Card background
+      setFill(CREAM); doc.rect(ML, y, CW, rowH,'F');
+      setDraw([220,215,205]); doc.setLineWidth(0.2);
+      doc.rect(ML, y, CW, rowH,'S');
+
+      // Type badge
+      setFill(rgb); doc.rect(ML, y, 22, rowH,'F');
+      setTxt(WHITE); doc.setFont('helvetica','bold'); doc.setFontSize(5.5);
+      const typeLines = doc.splitTextToSize(u.type.toUpperCase(), 18);
+      typeLines.forEach((tl,ti)=>{
+        doc.text(tl, ML+11, y+6+(ti*4), {align:'center'});
+      });
+
+      // Content
+      let cy = y+6;
+      setTxt(NAVY); doc.setFont('helvetica','bold'); doc.setFontSize(8.5);
+      const titleLines = doc.splitTextToSize(u.title, CW-28);
+      doc.text(titleLines, ML+26, cy);
+      cy += titleLines.length * 4.5 + 1;
+
+      if(u.summary){
+        setTxt(MUTED); doc.setFont('helvetica','normal'); doc.setFontSize(7.5);
+        doc.text(bodyLines, ML+26, cy);
+        cy += bodyLines.length * 4 + 1;
+      }
+      if(u.action){
+        setTxt(rgb); doc.setFont('helvetica','bold'); doc.setFontSize(7);
+        doc.text(actionLines, ML+26, cy);
+      }
+
+      y += rowH + 3;
+    });
+  });
+
+  // ══ ACTION ITEMS PAGE ══
+  if(actionItems.length){
+    doc.addPage(); currentPage++;
+    hdr(currentPage); ftr(currentPage);
+    y = MT + 6;
+
+    setFill(NAVY); doc.rect(ML, y, CW, 10,'F');
+    setTxt(GOLD2); doc.setFont('helvetica','bold'); doc.setFontSize(11);
+    doc.text('KEY ACTION ITEMS', ML+5, y+7);
+    setTxt(WHITE); doc.setFont('helvetica','normal'); doc.setFontSize(8);
+    doc.text(`${actionItems.length} items`, W-MR-2, y+7, {align:'right'});
+    y += 14;
+
+    const prioRGB = {High:[224,82,82], Medium:[224,166,58], Low:[58,170,123]};
+    const prioBG  = {High:[253,232,232], Medium:[254,243,226], Low:[232,245,238]};
+
+    // Table
+    const tableRows = actionItems.map((a,i)=>[String(i+1), a.text, a.priority]);
+    doc.autoTable({
+      startY: y,
+      margin: {left:ML, right:MR},
+      head: [['#','Action Required','Priority']],
+      body: tableRows,
+      headStyles:{
+        fillColor: GOLD, textColor: NAVY,
+        fontStyle:'bold', fontSize:8,
+        halign:'left',
+      },
+      columnStyles:{
+        0:{cellWidth:10, halign:'center', fontStyle:'bold'},
+        1:{cellWidth:CW-40, fontSize:8.5},
+        2:{cellWidth:28, halign:'center', fontStyle:'bold', fontSize:8},
+      },
+      bodyStyles:{ fontSize:8.5, textColor:NAVY, cellPadding:4 },
+      alternateRowStyles:{ fillColor:CREAM },
+      didDrawCell: function(data){
+        if(data.column.index===2 && data.row.index>=0 && data.row.section==='body'){
+          const prio = data.cell.text[0];
+          const bg   = prioBG[prio]  || [240,240,240];
+          const col  = prioRGB[prio] || NAVY;
+          doc.setFillColor(...bg);
+          doc.rect(data.cell.x, data.cell.y, data.cell.width, data.cell.height,'F');
+          doc.setTextColor(...col);
+          doc.setFont('helvetica','bold');
+          doc.setFontSize(7.5);
+          doc.text(prio, data.cell.x+data.cell.width/2, data.cell.y+data.cell.height/2+0.8, {align:'center'});
+        }
+      }
+    });
+  }
+
+  // ── Save ──
+  const fname = `WeeklyUpdate_${week.replace(/\s+/g,'')}_${date.replace(/\s+/g,'_').replace(/,/g,'')}.pdf`;
+  doc.save(fname);
 }
-function publishInsight(){
-  const title=document.getElementById('insTitle').value.trim();
-  const category=document.getElementById('insCategory').value;
-  const summary=document.getElementById('insSummary').value.trim();
-  const linkedinText=document.getElementById('insLinkedin').value.trim();
-  const url=document.getElementById('insUrl').value.trim();
-  if(!title||!category||!summary){alert('Please fill Headline, Category and Summary.');return;}
-  const today=new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
-  insights.push({id:nextId++,title,category,summary,date:today,linkedinText,url});
-  renderInsights();
-  ['insTitle','insSummary','insLinkedin','insUrl'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('insCategory').value='';
-  document.getElementById('adminPanel').classList.remove('open');
-  document.getElementById('insightsGrid').scrollIntoView({behavior:'smooth'});
-}
-renderInsights();
+
+// ── Init ──
+renderUpdates();
+renderActionItems();
 </script>
+
 </body>
 </html>
